@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DB GK | बाल विकास एवं शिक्षाशास्त्र Mock Test 02 (30 प्रश्न | 30 मिनट)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background-color: #f0f4f8; color: #1e293b; }
+  .header { background: #1e3a8a; color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .header h1 { font-size: 1.2rem; font-weight: 700; }
+  .brand-block { display: flex; flex-direction: column; gap: 2px; }
+  .brand-name { font-size: 1.05rem; font-weight: 900; letter-spacing: 1.5px; color: #fde68a; line-height: 1.1; }
+  .brand-tagline { font-size: 0.72rem; color: #dbeafe; letter-spacing: .5px; }
+  .site-footer { max-width: 1200px; margin: 22px auto 14px; padding: 12px 16px; text-align: center; color: #64748b; font-size: .85rem; }
+  .site-footer strong { color: #1e3a8a; letter-spacing: .8px; }
+  .timer-box { background: #dc2626; color: white; padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 1.1rem; letter-spacing: 0.5px; }
+  
+  /* Start Screen */
+  .start-screen { max-width: 720px; margin: 30px auto; background: white; padding: 28px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .start-screen h2 { color: #1e3a8a; margin-bottom: 14px; font-size: 1.4rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 16px 0; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #cbd5e1; }
+  .info-item { font-size: 0.95rem; font-weight: 600; color: #334155; }
+  .instructions { margin: 16px 0 24px 20px; line-height: 1.7; color: #475569; }
+  .btn-start { background: #16a34a; color: white; border: none; padding: 14px 28px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; transition: background 0.2s; }
+  .btn-start:hover { background: #15803d; }
+
+  /* Exam Layout */
+  .exam-container { display: none; max-width: 1200px; margin: 16px auto; padding: 0 12px; grid-template-columns: 1fr 310px; gap: 16px; }
+  @media (max-width: 850px) {
+    .exam-container { grid-template-columns: 1fr; }
+  }
+
+  .question-panel { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; min-height: 440px; }
+  .q-top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .q-num { font-weight: 700; font-size: 1.1rem; color: #1e3a8a; }
+  .subject-badge { background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
+  .q-text { font-size: 1.12rem; line-height: 1.6; font-weight: 600; margin-bottom: 20px; color: #0f172a; }
+  
+  .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .option-item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; transition: all 0.15s; font-size: 1rem; }
+  .option-item:hover { border-color: #3b82f6; background: #eff6ff; }
+  .option-item.selected { border-color: #2563eb; background: #dbeafe; font-weight: 600; }
+  .option-item input { transform: scale(1.25); cursor: pointer; }
+
+  .action-buttons { display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid #e2e8f0; padding-top: 16px; justify-content: space-between; }
+  .btn { padding: 10px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; }
+  .btn-prev { background: #64748b; color: white; }
+  .btn-clear { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .btn-review { background: #7c3aed; color: white; }
+  .btn-next { background: #2563eb; color: white; }
+  .btn-submit { background: #16a34a; color: white; width: 100%; margin-top: 14px; padding: 12px; font-size: 1rem; }
+
+  /* Palette Panel */
+  .palette-panel { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .palette-title { font-weight: 700; margin-bottom: 12px; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.8rem; margin-bottom: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+  .dot.not-visited { background: #e2e8f0; border: 1px solid #94a3b8; }
+  .dot.not-answered { background: #ef4444; }
+  .dot.answered { background: #22c55e; }
+  .dot.marked { background: #8b5cf6; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .p-btn { padding: 9px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #e2e8f0; font-weight: 700; cursor: pointer; text-align: center; font-size: 0.9rem; }
+  .p-btn.current { outline: 2px solid #1e3a8a; outline-offset: 1px; }
+  .p-btn.not-answered { background: #ef4444; color: white; border-color: #dc2626; }
+  .p-btn.answered { background: #22c55e; color: white; border-color: #16a34a; }
+  .p-btn.marked { background: #8b5cf6; color: white; border-color: #7c3aed; }
+
+  /* Result Screen */
+  .result-screen { display: none; max-width: 900px; margin: 24px auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .score-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; text-align: center; }
+  .score-card { padding: 16px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; }
+  .score-card h3 { font-size: 1.6rem; color: #1e3a8a; }
+  .review-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 14px; background: #ffffff; }
+  .review-card.correct-box { border-left: 5px solid #22c55e; }
+  .review-card.wrong-box { border-left: 5px solid #ef4444; }
+  .exp-text { margin-top: 8px; padding: 10px; background: #f1f5f9; border-radius: 6px; font-size: 0.92rem; color: #334155; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-block"><div class="brand-name">DB GK</div><div class="brand-tagline">ONLINE TEST SERIES</div></div>
+  <h1>बाल विकास एवं शिक्षाशास्त्र – Mock Test 02</h1>
+  <div class="timer-box" id="timerDisplay">समय शेष: 30:00</div>
+</div>
+
+<!-- Start Screen -->
+<div class="start-screen" id="startScreen">
+  <div style="text-align:center; margin-bottom:16px; padding:12px; background:#eff6ff; border-radius:8px; border:1px solid #bfdbfe;"><div style="font-size:1.5rem; font-weight:900; letter-spacing:2px; color:#1e3a8a;">DB GK</div><div style="font-size:.78rem; font-weight:700; color:#475569; letter-spacing:1px;">आपकी तैयारी, आपकी सफलता</div></div>
+  <h2>परीक्षा निर्देश (बाल विकास एवं शिक्षाशास्त्र – Mock Test 02)</h2>
+  <p>यह मॉक टेस्ट विशेष रूप से उन शिक्षकों और अभ्यर्थियों के अभ्यास के लिए बनाया गया है जो कंप्यूटर आधारित परीक्षा (CBT) के पैटर्न को समझना चाहते हैं।</p>
+  <div class="info-grid">
+    <div class="info-item">कुल प्रश्न: 30</div>
+    <div class="info-item">कुल समय: 30 मिनट</div>
+    <div class="info-item">बाल विकास एवं शिक्षाशास्त्र: 30 प्रश्न</div>
+    <div class="info-item">स्तर: मध्यम से कठिन</div>
+    <div class="info-item">कुल अंक: 30</div>
+    <div class="info-item">नकारात्मक अंकन: नहीं है</div>
+  </div>
+  <ul class="instructions">
+    <li>प्रत्येक प्रश्न के 4 विकल्प दिए गए हैं। सही विकल्प पर क्लिक/टच करें।</li>
+    <li>अगले प्रश्न पर जाने के लिए <b>Save & Next</b> बटन दबाएं।</li>
+    <li>किसी प्रश्न को बाद में देखने के लिए <b>Mark for Review</b> का उपयोग कर सकते हैं।</li>
+    <li>दाईं ओर (या नीचे) दिए गए नंबर पैलेट से आप सीधे किसी भी प्रश्न पर जा सकते हैं।</li>
+  </ul>
+  <button class="btn-start" onclick="startExam()">परीक्षा प्रारंभ करें (Start Test)</button>
+</div>
+
+<!-- Exam Screen -->
+<div class="exam-container" id="examContainer">
+  <div class="question-panel">
+    <div>
+      <div class="q-top-bar">
+        <span class="q-num" id="qNumber">प्रश्न 1 / 30</span>
+        <span class="subject-badge" id="qSubject">विषय</span>
+      </div>
+      <div class="q-text" id="qText">प्रश्न यहाँ दिखेगा...</div>
+      <div class="options-list" id="optionsList"></div>
+    </div>
+    <div class="action-buttons">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-prev" onclick="prevQuestion()">« पिछला</button>
+        <button class="btn btn-clear" onclick="clearResponse()">उत्तर हटाएं</button>
+        <button class="btn btn-review" onclick="markForReview()">Mark for Review & Next</button>
+      </div>
+      <button class="btn btn-next" onclick="saveAndNext()">Save & Next »</button>
+    </div>
+  </div>
+
+  <div class="palette-panel">
+    <div class="palette-title">प्रश्न पैलेट (Question Palette)</div>
+    <div class="legend">
+      <div class="legend-item"><span class="dot answered"></span> उत्तर दिया गया</div>
+      <div class="legend-item"><span class="dot not-answered"></span> उत्तर नहीं दिया</div>
+      <div class="legend-item"><span class="dot marked"></span> समीक्षा हेतु चिन्हित</div>
+      <div class="legend-item"><span class="dot not-visited"></span> देखा नहीं गया</div>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <button class="btn btn-submit" onclick="confirmSubmit()">परीक्षा सबमिट करें (Submit Test)</button>
+  </div>
+</div>
+
+<!-- Result Screen -->
+<div class="result-screen" id="resultScreen">
+  <h2 style="color:#1e3a8a; border-bottom:2px solid #e2e8f0; padding-bottom:10px;">परीक्षा परिणाम एवं उत्तर कुंजी (Scorecard)</h2>
+  <div class="score-summary">
+    <div class="score-card"><p>कुल अंक</p><h3 id="totalScore">0 / 30</h3></div>
+    <div class="score-card"><p>सही उत्तर</p><h3 id="correctCount" style="color:#16a34a;">0</h3></div>
+    <div class="score-card"><p>गलत उत्तर</p><h3 id="wrongCount" style="color:#dc2626;">0</h3></div>
+    <div class="score-card"><p>अनुत्तरित</p><h3 id="unansweredCount" style="color:#64748b;">0</h3></div>
+  </div>
+  <button class="btn-start" style="margin-bottom:20px; background:#2563eb;" onclick="location.reload()">पुनः टेस्ट दें (Restart Test)</button>
+  <h3 style="margin-bottom:14px; color:#0f172a;">सभी 30 प्रश्नों का विस्तृत विश्लेषण:</h3>
+  <div id="reviewContainer"></div>
+</div>
+
+<footer class="site-footer"><strong>DB GK</strong> | बाल विकास एवं शिक्षाशास्त्र – Mock Test 02<br>अभ्यास करें • सीखें • सफलता की ओर बढ़ें</footer>
+
+<script>
+const questions = [{"subject": "बाल विकास", "q": "विकास की प्रक्रिया के संबंध में कौन-सा कथन सर्वाधिक उपयुक्त है?", "options": ["विकास केवल शारीरिक परिवर्तन तक सीमित है।", "विकास एक सतत एवं क्रमबद्ध प्रक्रिया है।", "विकास सभी बच्चों में समान गति से होता है।", "विकास केवल वंशानुक्रम पर निर्भर करता है।"], "ans": 1, "exp": "विकास जीवनभर चलने वाली सतत प्रक्रिया है, जिसमें शारीरिक, मानसिक, सामाजिक एवं संवेगात्मक परिवर्तन शामिल होते हैं।"}, {"subject": "बाल विकास", "q": "निम्नलिखित में से कौन-सा उदाहरण वृद्धि और विकास के बीच अंतर स्पष्ट करता है?", "options": ["बच्चे के शब्द भंडार में वृद्धि", "बच्चे के वजन में वृद्धि", "बच्चे की समस्या समाधान क्षमता में सुधार", "बच्चे के सामाजिक व्यवहार में परिवर्तन"], "ans": 1, "exp": "वजन में वृद्धि मात्रात्मक परिवर्तन है, जबकि समस्या समाधान एवं सामाजिक व्यवहार में सुधार गुणात्मक विकास को दर्शाते हैं।"}, {"subject": "बाल विकास", "q": "बाल विकास में वंशानुक्रम और वातावरण की भूमिका के संबंध में सही कथन कौन-सा है?", "options": ["केवल वंशानुक्रम विकास को निर्धारित करता है।", "केवल वातावरण विकास को प्रभावित करता है।", "दोनों परस्पर क्रिया करके विकास को प्रभावित करते हैं।", "दोनों का विकास पर कोई प्रभाव नहीं पड़ता।"], "ans": 2, "exp": "बाल विकास वंशानुक्रम और वातावरण की पारस्परिक अंतःक्रिया का परिणाम है।"}, {"subject": "बाल विकास", "q": "गर्भावस्था के दौरान माता के पोषण का सबसे अधिक संबंध किससे है?", "options": ["केवल सामाजिक विकास से", "भ्रूण के शारीरिक एवं मस्तिष्कीय विकास से", "केवल भाषा विकास से", "केवल नैतिक विकास से"], "ans": 1, "exp": "गर्भावस्था में उचित पोषण भ्रूण के शारीरिक अंगों और मस्तिष्क के स्वस्थ विकास के लिए आवश्यक है।"}, {"subject": "बाल विकास", "q": "बाल विकास के विभिन्न आयामों के संबंध में कौन-सा कथन सही है?", "options": ["शारीरिक विकास मानसिक विकास से पूर्णतः स्वतंत्र है।", "संवेगात्मक विकास का सामाजिक विकास से कोई संबंध नहीं है।", "विकास के विभिन्न आयाम एक-दूसरे को प्रभावित करते हैं।", "सभी आयाम एक ही गति से विकसित होते हैं।"], "ans": 2, "exp": "शारीरिक, मानसिक, सामाजिक और संवेगात्मक विकास परस्पर संबंधित होते हैं।"}, {"subject": "बाल विकास", "q": "किसी बच्चे में ऊँचाई और वजन बढ़ने के साथ-साथ उसकी मांसपेशियों का बेहतर समन्वय विकसित होना किसका उदाहरण है?", "options": ["केवल सामाजिक विकास", "शारीरिक एवं गत्यात्मक विकास", "केवल संवेगात्मक विकास", "नैतिक विकास"], "ans": 1, "exp": "शरीर की संरचना में परिवर्तन वृद्धि है तथा मांसपेशियों के नियंत्रण एवं समन्वय में सुधार गत्यात्मक विकास है।"}, {"subject": "बाल विकास", "q": "बालक के संवेगात्मक विकास पर परिवार के वातावरण का क्या प्रभाव पड़ता है?", "options": ["परिवार का कोई प्रभाव नहीं पड़ता।", "केवल शारीरिक विकास प्रभावित होता है।", "सुरक्षित एवं स्नेहपूर्ण वातावरण भावनात्मक सुरक्षा विकसित करता है।", "कठोर दंड से संवेगात्मक संतुलन हमेशा विकसित होता है।"], "ans": 2, "exp": "परिवार का प्रेमपूर्ण और सुरक्षित वातावरण आत्मविश्वास, भावनात्मक सुरक्षा और संवेग नियंत्रण में सहायक होता है।"}, {"subject": "बाल विकास", "q": "नैतिक विकास के संदर्भ में किसी बच्चे का सही कार्य इसलिए करना कि वह दूसरों के अधिकारों और भावनाओं का सम्मान करता है, किसका संकेत है?", "options": ["बाहरी दंड का भय", "पुरस्कार प्राप्त करने की इच्छा", "नैतिक मूल्यों की आंतरिक समझ", "अनुकरण मात्र"], "ans": 2, "exp": "दूसरों के अधिकारों और भावनाओं को समझकर व्यवहार करना आंतरिक नैतिक मूल्यों का संकेत है।"}, {"subject": "बाल विकास", "q": "किशोरावस्था में साथियों के समूह का प्रभाव बढ़ने का प्रमुख कारण क्या है?", "options": ["परिवार से पूर्ण अलगाव", "पहचान एवं सामाजिक स्वीकृति की आवश्यकता", "सीखने की क्षमता का समाप्त होना", "शारीरिक विकास का रुक जाना"], "ans": 1, "exp": "किशोर अपनी पहचान बनाने और समूह में स्वीकार्यता प्राप्त करने के लिए साथियों से अधिक प्रभावित हो सकते हैं।"}, {"subject": "बाल विकास", "q": "किसी बच्चे में आत्मविश्वास की कमी और सामाजिक परिस्थितियों से बचने की प्रवृत्ति दिखाई देती है। शिक्षक का उचित कदम क्या होगा?", "options": ["बच्चे की सार्वजनिक आलोचना करना", "उसे अन्य बच्चों से अलग रखना", "प्रोत्साहन देकर सुरक्षित सामाजिक अवसर प्रदान करना", "उसे कठिन दंड देना"], "ans": 2, "exp": "सकारात्मक प्रोत्साहन और सहयोगपूर्ण वातावरण से बच्चे में आत्मविश्वास तथा सामाजिक सहभागिता विकसित होती है।"}, {"subject": "सीखना एवं संज्ञान", "q": "बच्चे के संज्ञानात्मक विकास का सबसे उपयुक्त संकेत कौन-सा है?", "options": ["केवल जानकारी याद रखना", "समस्याओं का विश्लेषण करके समाधान खोजना", "बिना समझे निर्देशों का पालन करना", "केवल लिखावट में सुधार करना"], "ans": 1, "exp": "संज्ञानात्मक विकास में चिंतन, तर्क, स्मृति, समस्या समाधान और निर्णय लेने की क्षमता शामिल होती है।"}, {"subject": "सीखना एवं संज्ञान", "q": "पियाजे के अनुसार आत्मकेंद्रित चिंतन (Egocentrism) मुख्यतः किस अवस्था की विशेषता है?", "options": ["संवेदी-पेशीय अवस्था", "पूर्व-संक्रियात्मक अवस्था", "मूर्त संक्रियात्मक अवस्था", "औपचारिक संक्रियात्मक अवस्था"], "ans": 1, "exp": "पूर्व-संक्रियात्मक अवस्था में बच्चा दूसरे व्यक्ति के दृष्टिकोण को समझने में कठिनाई अनुभव कर सकता है।"}, {"subject": "सीखना एवं संज्ञान", "q": "किसी बच्चे को कठिन कार्य हल करते समय शिक्षक संकेत और छोटे-छोटे सुझाव देता है तथा धीरे-धीरे सहायता कम करता है। यह किसका उदाहरण है?", "options": ["अनुबंधन", "मचान निर्माण (Scaffolding)", "दंडात्मक शिक्षण", "यांत्रिक अधिगम"], "ans": 1, "exp": "Scaffolding में शिक्षक आवश्यकतानुसार अस्थायी सहायता देता है और बच्चे की दक्षता बढ़ने पर सहायता कम करता है।"}, {"subject": "सीखना एवं संज्ञान", "q": "वायगोत्स्की के निकटस्थ विकास क्षेत्र (ZPD) का सही अर्थ क्या है?", "options": ["बच्चा जो कार्य बिना सहायता के कर सकता है।", "बच्चा जो कार्य किसी भी परिस्थिति में नहीं कर सकता।", "बच्चा जो कार्य सहायता से कर सकता है, लेकिन अकेले नहीं।", "बच्चे की केवल शारीरिक क्षमता।"], "ans": 2, "exp": "ZPD स्वतंत्र क्षमता और सहायता से प्राप्त की जा सकने वाली क्षमता के बीच का क्षेत्र है।"}, {"subject": "सीखना एवं संज्ञान", "q": "पियाजे के सिद्धांत में समायोजन (Accommodation) का क्या अर्थ है?", "options": ["नई जानकारी को पुराने ज्ञान में बिना बदलाव के जोड़ना।", "नई जानकारी के अनुसार मौजूदा मानसिक संरचना में बदलाव करना।", "जानकारी को याद करके दोहराना।", "सीखे हुए व्यवहार को भूल जाना।"], "ans": 1, "exp": "जब नया अनुभव पुराने मानसिक ढाँचे में फिट नहीं होता, तब बच्चा अपने मानसिक ढाँचे में परिवर्तन करता है।"}, {"subject": "सीखना एवं संज्ञान", "q": "बच्चा किसी नए अनुभव को अपनी पहले से मौजूद मानसिक संरचना में शामिल कर लेता है। यह कौन-सी प्रक्रिया है?", "options": ["आत्मसात्करण (Assimilation)", "समायोजन (Accommodation)", "संतुलनीकरण (Equilibration)", "अनुकरण (Imitation)"], "ans": 0, "exp": "आत्मसात्करण में नई जानकारी को पहले से मौजूद मानसिक संरचना के अनुसार समझा जाता है।"}, {"subject": "सीखना एवं संज्ञान", "q": "सीखने की प्रक्रिया में पूर्व ज्ञान का उपयोग क्यों महत्वपूर्ण है?", "options": ["यह नए ज्ञान को समझने और उससे जोड़ने में सहायता करता है।", "इससे नया ज्ञान सीखने की आवश्यकता समाप्त हो जाती है।", "इससे सभी बच्चे एक जैसा सीखते हैं।", "इससे केवल रटने की क्षमता बढ़ती है।"], "ans": 0, "exp": "पूर्व ज्ञान नई जानकारी को अर्थपूर्ण ढंग से समझने और ज्ञान निर्माण में आधार प्रदान करता है।"}, {"subject": "सीखना एवं संज्ञान", "q": "एक बच्चा बार-बार प्रयास करने के बाद भी समस्या हल नहीं कर पाता। शिक्षक उसे अपनी रणनीति बदलने और गलतियों का विश्लेषण करने के लिए प्रेरित करता है। यह किस प्रकार के अधिगम को बढ़ावा देता है?", "options": ["रटकर सीखना", "प्रयास एवं त्रुटि द्वारा सीखना", "निष्क्रिय अधिगम", "यांत्रिक अनुकरण"], "ans": 1, "exp": "प्रयास एवं त्रुटि में व्यक्ति विभिन्न प्रयास करता है, गलतियों से सीखता है और उचित समाधान तक पहुँचता है।"}, {"subject": "सीखना एवं संज्ञान", "q": "बच्चों को किसी समस्या के कई संभावित समाधान खोजने के लिए प्रोत्साहित करना किस प्रकार के चिंतन को विकसित करता है?", "options": ["अभिसारी चिंतन", "अपसारी चिंतन", "यांत्रिक चिंतन", "अनुकरणात्मक चिंतन"], "ans": 1, "exp": "अपसारी चिंतन में किसी समस्या के अनेक मौलिक और संभावित समाधान खोजे जाते हैं।"}, {"subject": "सीखना एवं संज्ञान", "q": "सीखने में अभिप्रेरणा की सबसे प्रभावी स्थिति कौन-सी मानी जाती है?", "options": ["केवल दंड का भय", "केवल बाहरी पुरस्कार", "विषय में रुचि और आंतरिक जिज्ञासा", "दूसरों से तुलना"], "ans": 2, "exp": "आंतरिक अभिप्रेरणा बच्चे को रुचि, जिज्ञासा और संतुष्टि के कारण सीखने के लिए प्रेरित करती है।"}, {"subject": "सीखना एवं संज्ञान", "q": "एक शिक्षक बच्चों को स्वयं प्रश्न बनाने, जानकारी खोजने और निष्कर्ष निकालने के अवसर देता है। यह किस दृष्टिकोण को दर्शाता है?", "options": ["शिक्षक-केंद्रित दृष्टिकोण", "रचनावादी दृष्टिकोण", "दंड आधारित दृष्टिकोण", "निष्क्रिय शिक्षण"], "ans": 1, "exp": "रचनावादी दृष्टिकोण में विद्यार्थी अपने अनुभवों और सक्रिय सहभागिता से ज्ञान का निर्माण करते हैं।"}, {"subject": "सीखना एवं संज्ञान", "q": "बहु-बौद्धिकता के दृष्टिकोण के अनुसार शिक्षक को क्या करना चाहिए?", "options": ["सभी बच्चों का मूल्यांकन केवल भाषा कौशल से करना।", "सभी बच्चों से एक ही तरीके से सीखने की अपेक्षा करना।", "बच्चों की विविध क्षमताओं को पहचानकर अलग-अलग शिक्षण अवसर देना।", "केवल उच्च अंक प्राप्त करने वाले बच्चों पर ध्यान देना।"], "ans": 2, "exp": "बहु-बौद्धिकता का दृष्टिकोण बच्चों की विभिन्न प्रकार की क्षमताओं और प्रतिभाओं को महत्व देता है।"}, {"subject": "विशेष आवश्यकता एवं समावेशन", "q": "किसी बच्चे को पढ़ने में लगातार कठिनाई होती है, जबकि उसकी सामान्य बुद्धि और सीखने की इच्छा अच्छी है। यह किसकी संभावना दर्शा सकता है?", "options": ["डिस्लेक्सिया", "डिस्कैल्कुलिया", "डिस्ग्राफिया", "अतिसक्रियता"], "ans": 0, "exp": "डिस्लेक्सिया एक विशिष्ट अधिगम अक्षमता है, जिसमें पढ़ने और शब्द पहचानने में कठिनाई होती है।"}, {"subject": "विशेष आवश्यकता एवं समावेशन", "q": "डिस्कैल्कुलिया से प्रभावित बच्चे को मुख्यतः किस क्षेत्र में कठिनाई होती है?", "options": ["पढ़ने में", "गणितीय गणना एवं संख्यात्मक समझ में", "सुनने में", "सामाजिक संबंध बनाने में"], "ans": 1, "exp": "डिस्कैल्कुलिया में संख्या पहचान, गणना और गणितीय अवधारणाओं को समझने में कठिनाई हो सकती है।"}, {"subject": "विशेष आवश्यकता एवं समावेशन", "q": "डिस्ग्राफिया से प्रभावित बच्चे की प्रमुख कठिनाई क्या होती है?", "options": ["लिखने एवं लिखित अभिव्यक्ति में", "सुनने एवं बोलने में", "रंग पहचानने में", "चलने एवं दौड़ने में"], "ans": 0, "exp": "डिस्ग्राफिया में लिखावट, अक्षरों के निर्माण और लिखित विचारों को व्यक्त करने में कठिनाई होती है।"}, {"subject": "विशेष आवश्यकता एवं समावेशन", "q": "श्रवण बाधित बच्चे के लिए कक्षा में सबसे उपयुक्त व्यवस्था कौन-सी है?", "options": ["उसे कक्षा के पीछे बैठाना।", "केवल मौखिक निर्देश देना।", "उसे शिक्षक के सामने बैठाकर दृश्य सामग्री और लिखित निर्देश देना।", "उसे समूह गतिविधियों से अलग रखना।"], "ans": 2, "exp": "दृश्य संकेत, लिखित निर्देश और उचित बैठने की व्यवस्था श्रवण बाधित बच्चे के अधिगम में सहायक होती है।"}, {"subject": "विशेष आवश्यकता एवं समावेशन", "q": "समावेशी शिक्षा में व्यक्तिगत भिन्नताओं के प्रति शिक्षक का उचित दृष्टिकोण क्या होना चाहिए?", "options": ["सभी बच्चों से समान गति से सीखने की अपेक्षा करना।", "बच्चों की आवश्यकताओं के अनुसार शिक्षण में लचीलापन रखना।", "कमजोर बच्चों को अलग कर देना।", "केवल प्रतिभाशाली बच्चों को अवसर देना।"], "ans": 1, "exp": "समावेशी शिक्षा प्रत्येक बच्चे की क्षमता और आवश्यकता के अनुसार समान सहभागिता के अवसर प्रदान करती है।"}, {"subject": "विशेष आवश्यकता एवं समावेशन", "q": "प्रतिभाशाली बच्चों के लिए सबसे उपयुक्त शिक्षण व्यवस्था कौन-सी है?", "options": ["उन्हें बार-बार वही कार्य देना।", "उन्हें कक्षा में निष्क्रिय रखना।", "चुनौतीपूर्ण, खोजपरक एवं संवर्धनात्मक गतिविधियाँ देना।", "उन्हें अन्य बच्चों से अलग करके पढ़ाना।"], "ans": 2, "exp": "प्रतिभाशाली बच्चों को उच्च स्तरीय चिंतन, रचनात्मकता और समस्या समाधान को बढ़ावा देने वाले कार्य देने चाहिए।"}, {"subject": "शिक्षाक्रम एवं मूल्यांकन", "q": "बाल-केंद्रित शिक्षाक्रम की सबसे प्रमुख विशेषता क्या है?", "options": ["विषयवस्तु को बिना बदलाव के पूरा करना।", "केवल परीक्षा परिणाम पर ध्यान देना।", "बच्चों की रुचियों, आवश्यकताओं और अनुभवों को महत्व देना।", "शिक्षक को ज्ञान का एकमात्र स्रोत मानना।"], "ans": 2, "exp": "बाल-केंद्रित शिक्षाक्रम में बच्चे की रुचि, क्षमता, अनुभव और आवश्यकताओं को प्राथमिकता दी जाती है।"}, {"subject": "शिक्षाक्रम एवं मूल्यांकन", "q": "एक शिक्षक शिक्षण के दौरान बच्चों की कठिनाइयों की पहचान करके समय-समय पर अपनी शिक्षण विधि में बदलाव करता है। यह किसका उदाहरण है?", "options": ["केवल योगात्मक मूल्यांकन", "रचनात्मक मूल्यांकन एवं सुधारात्मक शिक्षण", "वार्षिक परीक्षा", "चयनात्मक मूल्यांकन"], "ans": 1, "exp": "रचनात्मक मूल्यांकन से सीखने की कठिनाइयों का पता चलता है और शिक्षक आवश्यकतानुसार शिक्षण में सुधार करता है।"}];
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let status = new Array(questions.length).fill('not-visited'); // not-visited, not-answered, answered, marked
+let timeLeft = 30 * 60; // 30 minutes
+let timerInterval;
+
+function startExam() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('examContainer').style.display = 'grid';
+  status[0] = 'not-answered';
+  renderPalette();
+  loadQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    let mins = Math.floor(timeLeft / 60);
+    let secs = timeLeft % 60;
+    document.getElementById('timerDisplay').innerText = 
+      `समय शेष: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("समय समाप्त हो गया है! आपकी परीक्षा स्वतः सबमिट की जा रही है।");
+      submitExam();
+    }
+  }, 1000);
+}
+
+function loadQuestion(idx) {
+  currentIdx = idx;
+  if (status[idx] === 'not-visited') {
+    status[idx] = 'not-answered';
+  }
+  const qObj = questions[idx];
+  document.getElementById('qNumber').innerText = `प्रश्न ${idx + 1} / ${questions.length}`;
+  document.getElementById('qSubject').innerText = qObj.subject;
+  document.getElementById('qText').innerText = qObj.q;
+
+  const optList = document.getElementById('optionsList');
+  optList.innerHTML = '';
+  qObj.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option-item' + (userAnswers[idx] === i ? ' selected' : '');
+    div.onclick = () => selectOption(i);
+    div.innerHTML = `<input type="radio" name="opt" ${userAnswers[idx] === i ? 'checked' : ''}> <span>(${['अ','ब','स','द'][i]}) ${opt}</span>`;
+    optList.appendChild(div);
+  });
+  renderPalette();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  status[currentIdx] = 'answered';
+  loadQuestion(currentIdx);
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  status[currentIdx] = 'not-answered';
+  loadQuestion(currentIdx);
+}
+
+function saveAndNext() {
+  if (userAnswers[currentIdx] !== null && status[currentIdx] !== 'marked') {
+    status[currentIdx] = 'answered';
+  } else if (userAnswers[currentIdx] === null) {
+    status[currentIdx] = 'not-answered';
+  }
+  if (currentIdx < questions.length - 1) {
+    loadQuestion(currentIdx + 1);
+  } else {
+    renderPalette();
+  }
+}
+
+function markForReview() {
+  status[currentIdx] = 'marked';
+  if (currentIdx < questions.length - 1) {
+    loadQuestion(currentIdx + 1);
+  } else {
+    renderPalette();
+  }
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    loadQuestion(currentIdx - 1);
+  }
+}
+
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  questions.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = `p-btn ${status[i]} ${i === currentIdx ? 'current' : ''}`;
+    btn.innerText = i + 1;
+    btn.onclick = () => loadQuestion(i);
+    grid.appendChild(btn);
+  });
+}
+
+function confirmSubmit() {
+  if (confirm("क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?")) {
+    submitExam();
+  }
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  document.getElementById('examContainer').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+
+  let correct = 0, wrong = 0, unanswered = 0;
+  const reviewDiv = document.getElementById('reviewContainer');
+  reviewDiv.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const uAns = userAnswers[i];
+    let isCorrect = false;
+    if (uAns === null) {
+      unanswered++;
+    } else if (uAns === q.ans) {
+      correct++;
+      isCorrect = true;
+    } else {
+      wrong++;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'review-card ' + (uAns === null ? '' : (isCorrect ? 'correct-box' : 'wrong-box'));
+    const userText = uAns === null ? '<span style="color:#64748b;">कोई उत्तर नहीं दिया</span>' : 
+                     `<span style="color:${isCorrect ? '#16a34a' : '#dc2626'}; font-weight:bold;">${q.options[uAns]}</span>`;
+    
+    card.innerHTML = `
+      <div style="font-size:0.85rem; color:#1e40af; font-weight:bold; margin-bottom:4px;">[${q.subject}] प्रश्न ${i + 1}</div>
+      <div style="font-weight:600; margin-bottom:8px;">${q.q}</div>
+      <div>आपका उत्तर: ${userText}</div>
+      <div style="color:#16a34a; font-weight:600;">सही उत्तर: ${q.options[q.ans]}</div>
+      <div class="exp-text"><b>व्याख्या:</b> ${q.exp}</div>
+    `;
+    reviewDiv.appendChild(card);
+  });
+
+  document.getElementById('totalScore').innerText = `${correct} / ${questions.length}`;
+  document.getElementById('correctCount').innerText = correct;
+  document.getElementById('wrongCount').innerText = wrong;
+  document.getElementById('unansweredCount').innerText = unanswered;
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
